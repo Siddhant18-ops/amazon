@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Clone</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo-amazon">amazon</span><span class="logo-dot">.in</span>
+      </a>
+    </div>
+
+    <div class="nav-search">
+      <div class="search-category">
+        <select id="searchCategory">
+          <option value="all">All</option>
+          <option value="electronics">Electronics</option>
+          <option value="books">Books</option>
+          <option value="clothing">Clothing</option>
+          <option value="home">Home & Kitchen</option>
+          <option value="sports">Sports</option>
+          <option value="toys">Toys</option>
+        </select>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search Amazon.in" autocomplete="off" />
+      <button class="search-btn" onclick="performSearch()">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-item" id="accountBtn">
+        <span class="nav-line1">Hello, Sign in</span>
+        <span class="nav-line2">Account & Lists <i class="fas fa-caret-down"></i></span>
+        <div class="account-dropdown" id="accountDropdown">
+          <div class="dropdown-header">
+            <p>New customer? <a href="#">Start here.</a></p>
+          </div>
+          <button class="signin-btn">Sign In</button>
+          <hr />
+          <div class="dropdown-cols">
+            <div>
+              <p class="dropdown-title">Your Lists</p>
+              <a href="#">Create a Wish List</a>
+              <a href="#">Wish from Any Website</a>
+              <a href="#">Baby Wish List</a>
+            </div>
+            <div>
+              <p class="dropdown-title">Your Account</p>
+              <a href="#">Account</a>
+              <a href="#">Orders</a>
+              <a href="#">Recommendations</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item" onclick="showPage('orders')">
+        <span class="nav-line1">Returns</span>
+        <span class="nav-line2">&amp; Orders</span>
+      </div>
+
+      <div class="nav-item cart-icon" onclick="showPage('cart')">
+        <div class="cart-wrapper">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <span class="nav-line2">Cart</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SUB-NAV ===== -->
+  <nav class="sub-nav">
+    <a href="#" onclick="showPage('home')"><i class="fas fa-bars"></i> All</a>
+    <a href="#" onclick="filterCategory('electronics')">Electronics</a>
+    <a href="#" onclick="filterCategory('books')">Books</a>
+    <a href="#" onclick="filterCategory('clothing')">Clothing</a>
+    <a href="#" onclick="filterCategory('home')">Home & Kitchen</a>
+    <a href="#" onclick="filterCategory('sports')">Sports</a>
+    <a href="#" onclick="filterCategory('toys')">Toys</a>
+    <a href="#" class="prime-link">Try Prime</a>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <main id="homePage" class="page active">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide" style="background: linear-gradient(135deg, #232f3e 0%, #37475a 100%)">
+          <div class="hero-text">
+            <h2>Up to 50% off</h2>
+            <p>Electronics &amp; Gadgets</p>
+            <button onclick="filterCategory('electronics')">Shop Now</button>
+          </div>
+        </div>
+        <div class="hero-slide" style="background: linear-gradient(135deg, #c7511f 0%, #f90 100%)">
+          <div class="hero-text">
+            <h2>New Arrivals</h2>
+            <p>Fashion &amp; Clothing</p>
+            <button onclick="filterCategory('clothing')">Explore</button>
+          </div>
+        </div>
+        <div class="hero-slide" style="background: linear-gradient(135deg, #1a7c3a 0%, #4caf50 100%)">
+          <div class="hero-text">
+            <h2>Best Sellers</h2>
+            <p>Books &amp; Stationery</p>
+            <button onclick="filterCategory('books')">Browse</button>
+          </div>
+        </div>
+      </div>
+      <button class="hero-prev" onclick="slideHero(-1)">&#10094;</button>
+      <button class="hero-next" onclick="slideHero(1)">&#10095;</button>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+
+    <!-- Category Cards -->
+    <section class="section-title-bar">Shop by Category</section>
+    <div class="category-grid">
+      <div class="cat-card" onclick="filterCategory('electronics')">
+        <img src="https://m.media-amazon.com/images/I/71UrFnLNj-L._AC_UL480_FMwebp_QL65_.jpg" alt="Electronics" onerror="this.src='https://via.placeholder.com/200x150?text=Electronics'" />
+        <p>Electronics</p>
+      </div>
+      <div class="cat-card" onclick="filterCategory('clothing')">
+        <img src="https://m.media-amazon.com/images/I/71f9FT1BBPL._AC_UL480_FMwebp_QL65_.jpg" alt="Clothing" onerror="this.src='https://via.placeholder.com/200x150?text=Clothing'" />
+        <p>Clothing</p>
+      </div>
+      <div class="cat-card" onclick="filterCategory('books')">
+        <img src="https://m.media-amazon.com/images/I/71aFt4+OTOL._AC_UL480_FMwebp_QL65_.jpg" alt="Books" onerror="this.src='https://via.placeholder.com/200x150?text=Books'" />
+        <p>Books</p>
+      </div>
+      <div class="cat-card" onclick="filterCategory('home')">
+        <img src="https://m.media-amazon.com/images/I/61B5PtWQ1IL._AC_UL480_FMwebp_QL65_.jpg" alt="Home" onerror="this.src='https://via.placeholder.com/200x150?text=Home'" />
+        <p>Home & Kitchen</p>
+      </div>
+      <div class="cat-card" onclick="filterCategory('sports')">
+        <img src="https://m.media-amazon.com/images/I/71Swqqe7XAL._AC_UL480_FMwebp_QL65_.jpg" alt="Sports" onerror="this.src='https://via.placeholder.com/200x150?text=Sports'" />
+        <p>Sports</p>
+      </div>
+      <div class="cat-card" onclick="filterCategory('toys')">
+        <img src="https://m.media-amazon.com/images/I/81Ety8F3QIL._AC_UL480_FMwebp_QL65_.jpg" alt="Toys" onerror="this.src='https://via.placeholder.com/200x150?text=Toys'" />
+        <p>Toys</p>
+      </div>
+    </div>
+
+    <!-- Featured Products -->
+    <section class="section-title-bar">Featured Products</section>
+    <div class="products-grid" id="homeProducts"></div>
+
+    <!-- Deal of the Day -->
+    <section class="section-title-bar">Deal of the Day</section>
+    <div class="products-grid" id="dealProducts"></div>
+
+  </main>
+
+  <!-- ===== SEARCH RESULTS PAGE ===== -->
+  <main id="searchPage" class="page">
+    <div class="search-header">
+      <p id="searchResultsText"></p>
+      <div class="search-filters">
+        <label>Sort by:</label>
+        <select id="sortSelect" onchange="applySortFilter()">
+          <option value="relevance">Relevance</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Avg. Customer Review</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="searchProducts"></div>
+    <div id="noResults" class="no-results hidden">
+      <i class="fas fa-search fa-3x"></i>
+      <h3>No results found</h3>
+      <p>Try checking your spelling or use more general terms</p>
+    </div>
+  </main>
+
+  <!-- ===== PRODUCT DETAIL PAGE ===== -->
+  <main id="productPage" class="page">
+    <div class="breadcrumb" id="productBreadcrumb"></div>
+    <div class="product-detail" id="productDetail"></div>
+    <section class="section-title-bar">Related Products</section>
+    <div class="products-grid" id="relatedProducts"></div>
+  </main>
+
+  <!-- ===== CART PAGE ===== -->
+  <main id="cartPage" class="page">
+    <h2 class="page-heading">Shopping Cart</h2>
+    <div class="cart-layout">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </div>
+    <div id="emptyCart" class="empty-state hidden">
+      <i class="fas fa-shopping-cart fa-4x"></i>
+      <h3>Your Amazon Cart is empty</h3>
+      <p>Your shopping cart lives here. Browse our full selection and add something!</p>
+      <button onclick="showPage('home')">Shop Now</button>
+    </div>
+  </main>
+
+  <!-- ===== CHECKOUT PAGE ===== -->
+  <main id="checkoutPage" class="page">
+    <h2 class="page-heading">Checkout</h2>
+    <div class="checkout-layout">
+      <!-- Step indicator -->
+      <div class="checkout-steps">
+        <div class="step active" id="step1Indicator"><span>1</span> Address</div>
+        <div class="step-line"></div>
+        <div class="step" id="step2Indicator"><span>2</span> Payment</div>
+        <div class="step-line"></div>
+        <div class="step" id="step3Indicator"><span>3</span> Review</div>
+      </div>
+
+      <!-- Step 1: Address -->
+      <div id="checkoutStep1" class="checkout-step active-step">
+        <h3>Delivery Address</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile" placeholder="10-digit mobile number" />
+          </div>
+          <div class="form-group full-width">
+            <label>Address Line 1</label>
+            <input type="text" id="address1" placeholder="House no., Building, Street, Area" />
+          </div>
+          <div class="form-group full-width">
+            <label>Address Line 2 (Optional)</label>
+            <input type="text" id="address2" placeholder="Landmark, Colony" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="city" placeholder="City" />
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <select id="state">
+              <option value="">Select State</option>
+              <option>Uttar Pradesh</option><option>Delhi</option><option>Maharashtra</option>
+              <option>Karnataka</option><option>Tamil Nadu</option><option>Rajasthan</option>
+              <option>Gujarat</option><option>West Bengal</option><option>Bihar</option>
+              <option>Madhya Pradesh</option><option>Telangana</option><option>Andhra Pradesh</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PIN Code</label>
+            <input type="text" id="pincode" placeholder="6-digit PIN code" maxlength="6" />
+          </div>
+        </div>
+        <button class="checkout-btn" onclick="goToStep(2)">Continue to Payment <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div id="checkoutStep2" class="checkout-step">
+        <h3>Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="upi" checked />
+            <div class="payment-option-content">
+              <i class="fas fa-mobile-alt"></i>
+              <div>
+                <strong>UPI</strong>
+                <p>Google Pay, PhonePe, Paytm, BHIM</p>
+              </div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="card" />
+            <div class="payment-option-content">
+              <i class="fas fa-credit-card"></i>
+              <div>
+                <strong>Credit / Debit Card</strong>
+                <p>Visa, Mastercard, Rupay</p>
+              </div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="netbanking" />
+            <div class="payment-option-content">
+              <i class="fas fa-university"></i>
+              <div>
+                <strong>Net Banking</strong>
+                <p>All major banks supported</p>
+              </div>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" />
+            <div class="payment-option-content">
+              <i class="fas fa-money-bill-wave"></i>
+              <div>
+                <strong>Cash on Delivery</strong>
+                <p>Pay when your order arrives</p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- UPI input -->
+        <div class="payment-detail" id="upiDetail">
+          <input type="text" id="upiId" placeholder="Enter UPI ID (e.g. name@upi)" />
+        </div>
+        <!-- Card input -->
+        <div class="payment-detail hidden" id="cardDetail">
+          <input type="text" id="cardNumber" placeholder="Card Number" maxlength="19" />
+          <div class="card-row">
+            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" />
+            <input type="text" id="cvv" placeholder="CVV" maxlength="3" />
+          </div>
+          <input type="text" id="cardName" placeholder="Name on Card" />
+        </div>
+
+        <div class="btn-row">
+          <button class="outline-btn" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="checkout-btn" onclick="goToStep(3)">Review Order <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Review & Place Order -->
+      <div id="checkoutStep3" class="checkout-step">
+        <h3>Order Review</h3>
+        <div id="orderReview"></div>
+        <div class="btn-row">
+          <button class="outline-btn" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="checkout-btn place-order-btn" onclick="placeOrder()">
+            <i class="fas fa-check-circle"></i> Place Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="checkout-sidebar" id="checkoutSidebar"></div>
+    </div>
+  </main>
+
+  <!-- ===== ORDER SUCCESS PAGE ===== -->
+  <main id="successPage" class="page">
+    <div class="success-container">
+      <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+      <h2>Order Placed Successfully!</h2>
+      <p id="successOrderId"></p>
+      <p class="success-sub">Your order has been confirmed. Estimated delivery in <strong>3–5 business days.</strong></p>
+      <div class="success-details" id="successDetails"></div>
+      <button onclick="showPage('home')" class="checkout-btn">Continue Shopping</button>
+    </div>
+  </main>
+
+  <!-- ===== ORDERS PAGE ===== -->
+  <main id="ordersPage" class="page">
+    <h2 class="page-heading">Your Orders</h2>
+    <div id="ordersList"></div>
+    <div id="noOrders" class="empty-state hidden">
+      <i class="fas fa-box-open fa-4x"></i>
+      <h3>No orders yet</h3>
+      <p>You haven't placed any orders. Start shopping!</p>
+      <button onclick="showPage('home')">Shop Now</button>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Get to Know Us</h4>
+        <a href="#">About Amazon</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+      </div>
+      <div class="footer-col">
+        <h4>Make Money with Us</h4>
+        <a href="#">Sell on Amazon</a>
+        <a href="#">Amazon Associates</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div class="footer-col">
+        <h4>Let Us Help You</h4>
+        <a href="#">COVID-19 Notice</a>
+        <a href="#">Returns & Replacements</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="logo-amazon" style="font-size:1.4rem;">amazon</span><span class="logo-dot" style="font-size:1.4rem;">.in</span>
+      <p>© 2024 Amazon Clone · For educational purposes only</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
